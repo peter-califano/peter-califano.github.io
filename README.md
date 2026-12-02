@@ -88,17 +88,19 @@ within a minute or so.
 
 ## Connecting a custom domain with HTTPS
 
-1. In **Settings → Pages → Custom domain**, enter your domain (e.g.
-   `www.petercalifano.com`) and save. This creates a `CNAME` file in the repo
-   root — keep it committed.
-2. At your domain registrar / DNS provider, add the records GitHub's docs
-   specify for your case:
+The domain `petercalifano.com` is registered (via Porkbun) and the repo
+already has a `CNAME` file pointing at it.
+
+1. At your registrar's DNS settings for `petercalifano.com`, add:
    - **Apex domain** (`petercalifano.com`): four `A` records pointing to
-     GitHub Pages' IP addresses (currently `185.199.108.153`,
-     `185.199.109.153`, `185.199.110.153`, `185.199.111.153` — double-check
-     GitHub's current list before adding them).
+     GitHub Pages' IP addresses: `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153` (double-check GitHub's current
+     list in their Pages custom-domain docs before adding, in case it's
+     changed).
    - **`www` subdomain**: a `CNAME` record pointing to
      `peter-califano.github.io`.
+2. In the repo's **Settings → Pages → Custom domain**, enter `petercalifano.com`
+   and save (if it isn't already set from the `CNAME` file).
 3. Wait for DNS to propagate (can take a few minutes to a few hours).
 4. Back in **Settings → Pages**, once GitHub verifies the domain, check
    **Enforce HTTPS**. It may take a little while to become available after
