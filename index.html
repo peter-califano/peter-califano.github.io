@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peter Califano — Paintings &amp; Drawings</title>
+<meta name="description" content="A gallery of paintings and drawings by Peter Califano.">
+
+<meta property="og:title" content="Peter Califano — Paintings &amp; Drawings">
+<meta property="og:description" content="A gallery of paintings and drawings by Peter Califano.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peter-califano.github.io/">
+<meta property="og:image" content="https://peter-califano.github.io/images/placeholder-01.webp">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#gallery">Skip to gallery</a>
+
+<header class="site-header">
+  <p class="site-title"><a href="index.html">Peter Califano</a></p>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Gallery</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <div id="gallery" class="gallery" role="list" aria-label="Artwork gallery"></div>
+  <p class="gallery-status" role="status"></p>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Peter Califano</p>
+</footer>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Artwork detail">
+  <div class="lightbox-content">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav prev" aria-label="Previous artwork">&larr;</button>
+    <button type="button" class="lightbox-nav next" aria-label="Next artwork">&rarr;</button>
+    <div class="lightbox-image-wrap">
+      <img id="lightbox-image" src="" alt="">
+    </div>
+    <div class="lightbox-details">
+      <h2 id="lightbox-title"></h2>
+      <p class="lightbox-meta" id="lightbox-meta"></p>
+      <p class="lightbox-description" id="lightbox-description"></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "placeholder-01",
+    "title": "Quiet Field",
+    "year": "2024",
+    "medium": "Oil on canvas",
+    "size": "24 x 30 in",
+    "image": "images/placeholder-01.webp",
+    "thumb": "images/placeholder-01-thumb.webp",
+    "alt": "Quiet Field, a placeholder oil on canvas artwork",
+    "description": "Placeholder artwork \u2014 replace with a real piece."
+  },
+  {
+    "id": "placeholder-02",
+    "title": "Standing Figure",
+    "year": "2024",
+    "medium": "Graphite on paper",
+    "size": "24 x 30 in",
+    "image": "images/placeholder-02.webp",
+    "thumb": "images/placeholder-02-thumb.webp",
+    "alt": "Standing Figure, a placeholder graphite on paper artwork",
+    "description": "Placeholder artwork \u2014 replace with a real piece."
+  },
+  {
+    "id": "placeholder-03",
+    "title": "Harbor Light",
+    "year": "2024",
+    "medium": "Watercolor",
+    "size": "24 x 30 in",
+    "image": "images/placeholder-03.webp",
+    "thumb": "images/placeholder-03-thumb.webp",
+    "alt": "Harbor Light, a placeholder watercolor artwork",
+    "description": "Placeholder artwork \u2014 replace with a real piece."
+  },
+  {
+    "id": "placeholder-04",
+    "title": "Study in Red",
+    "year": "2024",
+    "medium": "Oil on panel",
+    "size": "24 x 30 in",
+    "image": "images/placeholder-04.webp",
+    "thumb": "images/placeholder-04-thumb.webp",
+    "alt": "Study in Red, a placeholder oil on panel artwork",
+    "description": "Placeholder artwork \u2014 replace with a real piece."
+  },
+  {
+    "id": "placeholder-05",
+    "title": "Interior",
+    "year": "2024",
+    "medium": "Acrylic on canvas",
+    "size": "24 x 30 in",
+    "image": "images/placeholder-05.webp",
+    "thumb": "images/placeholder-05-thumb.webp",
+    "alt": "Interior, a placeholder acrylic on canvas artwork",
+    "description": "Placeholder artwork \u2014 replace with a real piece."
+  }
+]
