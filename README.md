@@ -29,22 +29,25 @@ most browsers — you need a local server.)
 
 ## Adding new artwork
 
-1. Drop the full-resolution image file (JPG, PNG, etc.) into `originals/`.
+1. Drop the full-resolution image file(s) (JPG, PNG, etc.) into `originals/`.
 2. Run the processing script:
 
    ```
    python scripts/process_images.py
    ```
 
-   This creates `images/<slug>.webp` (≈2000px long edge) and
-   `images/<slug>-thumb.webp` (≈600px long edge), and appends a stub entry
-   to `artworks.json` with the title guessed from the filename.
-
-3. Open `artworks.json` and fill in the blank fields for the new entry:
-   `year`, `medium`, `size`, `alt` (a real description for screen readers),
-   and `description` (optional, shown in the lightbox).
-4. Commit `images/` and `artworks.json`. **Do not** commit `originals/` —
+   For each new image, it creates `images/<slug>.webp` (≈2000px long edge)
+   and `images/<slug>-thumb.webp` (≈600px long edge), then prompts you in
+   the terminal for the title, year, medium, size, description, and alt
+   text. Press Enter on any prompt to skip it or accept the suggested
+   default — you can always edit `artworks.json` by hand afterward to
+   fix anything.
+3. Commit `images/` and `artworks.json`. **Do not** commit `originals/` —
    it's gitignored on purpose so full-size files never get pushed.
+
+Tip: if your camera/phone names files like `20261105_141601.jpg`, the
+script will suggest that as the title verbatim unless you type a real one
+at the prompt — so it's worth typing titles in rather than skipping.
 
 To remove a piece, delete its entry from `artworks.json` and its two files
 from `images/`.

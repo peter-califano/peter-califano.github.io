@@ -6,7 +6,8 @@ For every image in originals/ that doesn't already have a matching entry
 in artworks.json:
   - saves a ~2000px-long-edge WebP to images/<slug>.webp
   - saves a ~600px-long-edge WebP thumbnail to images/<slug>-thumb.webp
-  - appends a stub entry to artworks.json for you to fill in
+  - prompts for title/year/medium/size/description and adds the entry
+    to artworks.json
 
 Usage:
     python scripts/process_images.py
@@ -52,6 +53,30 @@ def title_from_filename(stem):
     return " ".join(w.capitalize() for w in words if w)
 
 
+def prompt(label, default=""):
+    suffix = f" [{default}]" if default else ""
+    answer = input(f"  {label}{suffix}: ").strip()
+    return answer if answer else default
+
+
+def prompt_for_details(src, suggested_title):
+    print(f"\n{src.name}")
+    title = prompt("Title", suggested_title)
+    year = prompt("Year")
+    medium = prompt("Medium")
+    size = prompt("Size")
+    description = prompt("Description")
+    alt = prompt("Alt text (for accessibility)", title)
+    return {
+        "title": title,
+        "year": year,
+        "medium": medium,
+        "size": size,
+        "description": description,
+        "alt": alt,
+    }
+
+
 def main():
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
     ORIGINALS_DIR.mkdir(parents=True, exist_ok=True)
@@ -70,12 +95,22 @@ def main():
         print("No images found in originals/. Drop files there and re-run.")
         return
 
-    added = 0
+    new_sources = [src for src in sources if slugify(src.stem) not in existing_ids]
     for src in sources:
+        if slugify(src.stem) in existing_ids:
+            print(f"skip {src.name} (slug '{slugify(src.stem)}' already in artworks.json)")
+
+    if not new_sources:
+        print("\nNo new images to add.")
+        return
+
+    print(f"\nFound {len(new_sources)} new image(s). Enter details for each "
+          f"(press Enter to skip a field or accept the default).")
+
+    added = 0
+    for src in new_sources:
         slug = slugify(src.stem)
-        if slug in existing_ids:
-            print(f"skip {src.name} (slug '{slug}' already in artworks.json)")
-            continue
+        details = prompt_for_details(src, title_from_filename(src.stem))
 
         with Image.open(src) as img:
             img = ImageOps.exif_transpose(img)
@@ -89,28 +124,24 @@ def main():
             thumb_path = IMAGES_DIR / f"{slug}-thumb.webp"
             thumb_img.save(thumb_path, "WEBP", quality=80)
 
-        title = title_from_filename(src.stem)
         artworks.append({
             "id": slug,
-            "title": title,
-            "year": "",
-            "medium": "",
-            "size": "",
+            "title": details["title"],
+            "year": details["year"],
+            "medium": details["medium"],
+            "size": details["size"],
             "image": f"images/{slug}.webp",
             "thumb": f"images/{slug}-thumb.webp",
-            "alt": title,
-            "description": "",
+            "alt": details["alt"],
+            "description": details["description"],
         })
         existing_ids.add(slug)
         added += 1
-        print(f"processed {src.name} -> {slug}.webp + {slug}-thumb.webp")
+        print(f"  -> saved {slug}.webp + {slug}-thumb.webp")
 
     if added:
         ARTWORKS_JSON.write_text(json.dumps(artworks, indent=2) + "\n", encoding="utf-8")
         print(f"\nAdded {added} new entr{'y' if added == 1 else 'ies'} to artworks.json.")
-        print("Edit the new entries to fill in year, medium, size, and description.")
-    else:
-        print("\nNo new images to add.")
 
 
 if __name__ == "__main__":

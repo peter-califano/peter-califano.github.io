@@ -32,18 +32,19 @@
       fig.setAttribute("role", "listitem");
       fig.setAttribute("tabindex", "0");
       fig.setAttribute("data-index", String(index));
-      fig.setAttribute("aria-label", "View details for " + artwork.title);
+      var displayTitle = artwork.title || "Untitled";
+      fig.setAttribute("aria-label", "View details for " + displayTitle);
 
       var img = document.createElement("img");
       img.src = artwork.thumb;
-      img.alt = artwork.alt || artwork.title || "";
+      img.alt = artwork.alt || artwork.title || "Untitled artwork";
       img.loading = "lazy";
       img.decoding = "async";
 
       var caption = document.createElement("figcaption");
       var titleSpan = document.createElement("span");
       titleSpan.className = "artwork-title";
-      titleSpan.textContent = artwork.title || "Untitled";
+      titleSpan.textContent = displayTitle;
       caption.appendChild(titleSpan);
       if (artwork.year) {
         caption.appendChild(document.createTextNode(", " + artwork.year));
@@ -89,7 +90,7 @@
     var artwork = artworks[currentIndex];
     if (!artwork) return;
     lightboxImage.src = artwork.image;
-    lightboxImage.alt = artwork.alt || artwork.title || "";
+    lightboxImage.alt = artwork.alt || artwork.title || "Untitled artwork";
     lightboxTitle.textContent = artwork.title || "Untitled";
     lightboxMeta.textContent = metaLine(artwork);
     lightboxDescription.textContent = artwork.description || "";
