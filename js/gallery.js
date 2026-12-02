@@ -32,12 +32,12 @@
       fig.setAttribute("role", "listitem");
       fig.setAttribute("tabindex", "0");
       fig.setAttribute("data-index", String(index));
-      var displayTitle = artwork.title || "Untitled";
-      fig.setAttribute("aria-label", "View details for " + displayTitle);
+      var displayTitle = artwork.title || "";
+      fig.setAttribute("aria-label", "View details for " + (artwork.title || "this artwork"));
 
       var img = document.createElement("img");
       img.src = artwork.thumb;
-      img.alt = artwork.alt || artwork.title || "Untitled artwork";
+      img.alt = artwork.alt || artwork.title || "Artwork";
       img.loading = "lazy";
       img.decoding = "async";
 
@@ -90,8 +90,8 @@
     var artwork = artworks[currentIndex];
     if (!artwork) return;
     lightboxImage.src = artwork.image;
-    lightboxImage.alt = artwork.alt || artwork.title || "Untitled artwork";
-    lightboxTitle.textContent = artwork.title || "Untitled";
+    lightboxImage.alt = artwork.alt || artwork.title || "Artwork";
+    lightboxTitle.textContent = artwork.title || "";
     lightboxMeta.textContent = metaLine(artwork);
     lightboxDescription.textContent = artwork.description || "";
     prevBtn.disabled = artworks.length <= 1;
